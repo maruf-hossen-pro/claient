@@ -1,0 +1,84 @@
+{% extends 'core/base.html' %}
+
+{% block title %}Edit Service{% endblock %}
+
+{% block content %}
+<style>
+    /* Background */
+    body {
+        background: linear-gradient(to right, #f8f9fa, #eef4ff);
+    }
+
+    /* Card Styling */
+    .custom-card {
+        border-radius: 1rem;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+        transition: all 0.3s ease-in-out;
+        max-width: 600px;
+        margin: auto;
+    }
+    .custom-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 12px 28px rgba(0,0,0,0.15);
+    }
+
+    /* Form Inputs */
+    .form-control, .form-select {
+        border-radius: 0.5rem;
+        padding: 0.65rem;
+        font-size: 1rem;
+    }
+
+    /* Submit Button */
+    .btn-success {
+        padding: 0.55rem 1.2rem;
+        border-radius: 0.5rem;
+        font-weight: 500;
+    }
+    .btn-secondary {
+        border-radius: 0.5rem;
+    }
+</style>
+
+<div class="container mt-5">
+    <div class="card custom-card">
+        <div class="card-header bg-primary text-white">
+            <h4 class="mb-0"><i class="fas fa-edit me-2"></i> Edit Service</h4>
+        </div>
+        <div class="card-body">
+            <form method="POST">
+                {% csrf_token %}
+
+                <div class="mb-3">
+                    <label for="service_type" class="form-label fw-bold">Service Type</label>
+                    <select name="service_type" id="service_type" class="form-select" required>
+                        <option value="icloud" {% if service.service_type == 'icloud' %}selected{% endif %}>iCloud</option>
+                        <option value="icloudLostMode" {% if service.service_type == 'icloudLostMode' %}selected{% endif %}>iCloud Lost Mode</option>
+                        <option value="software" {% if service.service_type == 'software' %}selected{% endif %}>Software Service</option>
+                        <option value="frp" {% if service.service_type == 'frp' %}selected{% endif %}>FRP Service</option>
+                    </select>
+                </div>
+
+                <div class="mb-3">
+                    <label for="service_name" class="form-label fw-bold">Service Name</label>
+                    <input type="text" name="service_name" id="service_name" value="{{ service.name }}" class="form-control" placeholder="Enter service name" required>
+                </div>
+
+                <div class="mb-3">
+                    <label for="service_price" class="form-label fw-bold">Service Price ($)</label>
+                    <input type="number" step="0.01" name="service_price" id="service_price" value="{{ service.price }}" class="form-control" placeholder="Enter price" required>
+                </div>
+
+                <div class="d-flex justify-content-end gap-2">
+                    <a href="{% url 'manage_services' %}" class="btn btn-secondary">
+                        <i class="fas fa-times"></i> Cancel
+                    </a>
+                    <button type="submit" class="btn btn-success">
+                        <i class="fas fa-save"></i> Update Service
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

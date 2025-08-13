@@ -1,0 +1,72 @@
+{% extends 'core/base.html' %}
+{% load static %}
+
+{% block title %}User Profile{% endblock %}
+
+{% block content %}
+<style>
+    body {
+        background: linear-gradient(to right, #f0f4ff, #ffffff);
+    }
+    .profile-card {
+        border-radius: 1rem;
+        padding: 2rem;
+        background: white;
+        box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .profile-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+    }
+    .profile-img {
+        width: 150px;
+        height: 150px;
+        object-fit: cover;
+        border: 4px solid #0d6efd;
+    }
+    .list-group-item strong {
+        width: 100px;
+        display: inline-block;
+    }
+    .btn-profile {
+        border-radius: 0.5rem;
+        padding: 0.5rem 1.5rem;
+        font-weight: 500;
+    }
+</style>
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="profile-card text-center">
+                <!-- Profile Image -->
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSXWiYrTWJLKfHflbo2mFHgzUWVK5kdzbHDzR_lZoxZN1BX5cC2cpT6U9XSTXbQNJ_kj70&usqp=CAU"
+                     alt="Profile Image"
+                     class="rounded-circle profile-img mb-3">
+
+                <!-- User Name -->
+                <h2 class="mb-3">{{ user.username|title }}'s Profile</h2>
+
+                <!-- User Details -->
+                <ul class="list-group list-group-flush mb-4 text-start">
+                    <li class="list-group-item"><strong>Username:</strong> {{ user.username }}</li>
+                    <li class="list-group-item"><strong>Email:</strong> {{ user.email }}</li>
+                    <li class="list-group-item"><strong>Role:</strong> {{ user.role|capfirst }}</li>
+                    <li class="list-group-item"><strong>Phone:</strong> {{ user.phone_number }}</li>
+                </ul>
+
+                <!-- Action Buttons -->
+                <div class="d-flex justify-content-center gap-3">
+                    <a href="{% url 'logout' %}" class="btn btn-danger btn-profile">
+                        <i class="fas fa-sign-out-alt me-1"></i> Logout
+                    </a>
+                    <a href="{% url 'password_change' %}" class="btn btn-primary btn-profile">
+                        <i class="fas fa-key me-1"></i> Change Password
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

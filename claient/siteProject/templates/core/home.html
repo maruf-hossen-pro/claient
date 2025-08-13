@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GSMService</title>
+    <!-- Bootstrap CSS CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Google Fonts - Inter for a clean look -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8f9fa; /* Light background for the whole page */
+        }
+        .navbar {
+            border-bottom: 1px solid #e0e0e0; /* Subtle border below the top nav */
+        }
+        .top-nav-bar {
+            background-color: #f1f1f1; /* Lighter background for the very top bar */
+            font-size: 0.85rem;
+        }
+        .main-navbar {
+            background-color: #ffffff; /* White background for the main nav */
+        }
+        .hero-section {
+            background: linear-gradient(to right, #ffc107, #ffa000); /* Orange gradient as in the image */
+            color: #fff;
+            padding: 10rem 0;
+            text-align: center;
+        }
+        .hero-section h1 {
+            font-weight: 800; /* Extra bold for the headline */
+            font-size: 3.5rem; /* Larger font size */
+        }
+        .feature-card {
+            background-color: #ffffff;
+            border-radius: 0.5rem;
+            padding: 1.5rem;
+            box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075); /* Subtle shadow */
+            text-align: center;
+            min-height: 180px; /* Ensure consistent card height */
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        .feature-card h5 {
+            font-weight: 600;
+            color: #343a40;
+        }
+        .feature-card p {
+            font-size: 0.9rem;
+            color: #6c757d;
+        }
+        .feature-icon {
+            font-size: 2.5rem; /* Larger icons */
+            color: #007bff; /* Primary blue color for icons */
+            margin-bottom: 1rem;
+        }
+        .product-card {
+            background-color: #ffffff;
+            border-radius: 0.5rem;
+            box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+            overflow: hidden; /* Ensures image fits within rounded corners */
+        }
+        .product-card img {
+            width: 100%;
+            height: 200px; /* Fixed height for product images */
+            object-fit: cover; /* Ensures images cover the area without distortion */
+        }
+        .product-card .card-body {
+            padding: 1rem;
+        }
+        .product-card .card-title {
+            font-weight: 600;
+            font-size: 1.1rem;
+            color: #343a40;
+        }
+        .product-card .card-text {
+            font-size: 1rem;
+            color: #007bff;
+            font-weight: 700;
+        }
+        .footer-links ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        .footer-links a {
+            color: #adb5bd; /* Lighter gray for footer links */
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+        .footer-links a:hover {
+            color: #fff;
+        }
+        .footer-bottom {
+            background-color: #343a40; /* Darker background for the very bottom footer */
+            color: #adb5bd;
+            font-size: 0.85rem;
+            padding: 1rem 0;
+        }
+        .cookie-banner {
+            background-color: #343a40;
+            color: #fff;
+            padding: 1rem;
+            font-size: 0.9rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap; /* Allow wrapping on small screens */
+        }
+        .cookie-banner a {
+            color: #007bff;
+            text-decoration: none;
+        }
+        .cookie-banner .btn {
+            white-space: nowrap; /* Prevent button text from wrapping */
+        }
+        /* Custom styles for the new login button in the main navbar */
+        .main-navbar .btn-login {
+            background-color: #28a745; /* Green */
+            color: #fff;
+            border-color: #28a745;
+            padding: 0.5rem 1.5rem;
+            border-radius: 2rem; /* More rounded pill shape */
+            font-weight: 600;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem; /* Space between icon and text */
+        }
+        .main-navbar .btn-login:hover {
+            background-color: #218838; /* Darker green on hover */
+            border-color: #1e7e34;
+            transform: translateY(-2px); /* Slight lift effect */
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+        }
+        .main-navbar .btn-login:active {
+            transform: translateY(0); /* Return to original position on click */
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        @media (max-width: 767.98px) {
+            .hero-section h1 {
+                font-size: 2.5rem; /* Adjust font size for mobile */
+            }
+            .feature-card {
+                min-height: auto; /* Allow height to adjust on mobile */
+            }
+            .cookie-banner {
+                flex-direction: column;
+                text-align: center;
+            }
+            .cookie-banner .btn {
+                margin-top: 0.5rem;
+            }
+            .main-navbar .btn-login {
+                width: 100%; /* Full width on mobile when collapsed */
+                margin-top: 1rem; /* Space above button on mobile */
+            }
+        }
+    </style>
+</head>
+<body>
+
+
+    <!-- Main Navigation Bar -->
+    <nav class="navbar navbar-expand-lg main-navbar py-3">
+        <div class="container-fluid mx-auto px-4">
+            <a class="navbar-brand text-primary fw-bold" href="#">
+                <img src="https://placehold.co/30x30/007bff/ffffff?text=L" alt="Logo" class="d-inline-block align-text-top me-2">
+                GSM SERVICE
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            Shop
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="#">Action</a></li>
+                            <li><a class="dropdown-item" href="#">Another action</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            IMEI Services
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="#">IMEI Check</a></li>
+                            <li><a class="dropdown-item" href="#">IMEI Unlock</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            Server Services
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="#">Server Credits</a></li>
+                            <li><a class="dropdown-item" href="#">Server Tools</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            Remote Services
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="#">Remote Unlock</a></li>
+                            <li><a class="dropdown-item" href="#">Remote Flashing</a></li>
+                        </ul>
+                    </li>
+                </ul>
+                <div class="d-flex align-items-center">
+                    <form class="d-flex me-3" role="search">
+                        <button class="btn btn-outline-secondary" type="submit"><i class="fas fa-search"></i></button>
+                    </form>
+                    <!-- New, prominent Login button -->
+                    <a href="{% url 'login' %}" class="btn btn-login d-none d-md-flex">
+                        <i class="fas fa-user-circle"></i> Login
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container">
+            <h1 class="display-4 mb-4">An exciting place to grow your business!</h1>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="container py-5">
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="feature-card">
+                    <i class="fas fa-clock feature-icon"></i>
+                    <h5>24 Hours Support</h5>
+                    <p>Support 24 hours / 7 days a week. GSMservice operates a 24-hour / 7-day a week email & remote support services that are tailored to meet your individual needs.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="feature-card">
+                    <i class="fas fa-tag feature-icon"></i>
+                    <h5>Attractive Prices</h5>
+                    <p>If you find a cheaper price from our competitors but you still want to use GSMservice, please feel free to contact us.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="feature-card">
+                    <i class="fas fa-info-circle feature-icon"></i>
+                    <h5>Simple Instruction</h5>
+                    <p>Our instructions are easy to follow and only require that you can enter the unlocking code using your keypad.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="feature-card">
+                    <i class="fas fa-lock feature-icon"></i>
+                    <h5>Absolutely Safe</h5>
+                    <p>Completely safe, with no risk to your phone or hardware. No software or technical expertise needed. Almost guaranteeing your money are completely secure as well.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="feature-card">
+                    <i class="fas fa-dollar-sign feature-icon"></i>
+                    <h5>Money Back Guarantee</h5>
+                    <p>All of the services on our websites are covered by our 100% Money Back Guarantee.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="feature-card">
+                    <i class="fas fa-truck feature-icon"></i>
+                    <h5>Expeditious Delivery</h5>
+                    <p>All open codes and open confirmations are sent by e-mail to your registered e-mail address and comments on your order form.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Popular Products Section -->
+
+            <!-- More product cards can be added here following the same structure -->
+        </div>
+    </section>
+
+    <!-- Footer Section -->
+    <footer class="bg-dark text-white py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-4 mb-md-0">
+                    <h5 class="text-white fw-bold mb-3">GSM SERVICE TEAM</h5>
+                    <div class="d-flex space-x-3">
+                        <a href="#" class="text-muted me-3"><i class="fab fa-facebook-f fa-lg"></i></a>
+                        <a href="#" class="text-muted me-3"><i class="fab fa-twitter fa-lg"></i></a>
+                        <a href="#" class="text-muted me-3"><i class="fab fa-instagram fa-lg"></i></a>
+                    </div>
+                </div>
+                <div class="col-md-3 mb-4 mb-md-0 footer-links">
+                    <h5 class="text-white fw-bold mb-3">Useful Links</h5>
+                    <ul>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Contact</a></li>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3 mb-4 mb-md-0">
+                    <h5 class="text-white fw-bold mb-3">Stay Updated!</h5>
+                    <p class="text-muted text-success small">Get the latest news and offers delivered straight to your inbox.</p>
+                    <form class="d-flex flex-column align-items-stretch subscribe-form">
+                        <input type="email" class="form-control me-2 rounded-pill mb-2 p-2" placeholder="Your email address">
+                        <button class="btn btn-primary rounded-pill newsletter-btn"><i class="fas fa-paper-plane me-1"></i> Subscribe Now</button>
+                    </form>
+                </div>
+                <div class="col-md-2 footer-links">
+                    <h5 class="text-white fw-bold mb-3">Connect With Us</h5>
+                    <ul class="list-unstyled space-y-2">
+                        <li><a href="mailto:gsm@gsm.com" class="connect-link d-flex align-items-center"><i class="fas fa-envelope me-2"></i> gsm@gsm.com</a></li>
+                        <li><a href="mailto:gsm@gmail.com" class="connect-link d-flex align-items-center"><i class="fas fa-phone me-2"></i> gsm@gmail.com</a></li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="border-secondary mt-5 mb-3">
+            <div class="text-center text-muted">
+                &copy; 2024 GSM SERVICE. All rights reserved.
+            </div>
+        </div>
+    </footer>
+    <!-- Cookie Banner -->
+   
+    <!-- Bootstrap JS Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Font Awesome for Icons (Updated to a more common CDN) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/js/all.min.js" crossorigin="anonymous"></script>
+</body>
+</html>

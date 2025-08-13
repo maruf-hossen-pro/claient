@@ -1,0 +1,1864 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Admin Panel</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+<style>
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+:root {
+
+--primary-color: #3c00a0;
+
+--secondary-color: #2b0079;
+
+--bg-color: #f0f2f5;
+
+--white-color: #ffffff;
+
+--text-color: #333;
+
+--light-text: #555;
+
+--border-color: #e0e0e0;
+
+}
+
+
+
+* {
+
+margin: 0;
+
+padding: 0;
+
+box-sizing: border-box;
+
+font-family: 'Poppins', sans-serif;
+
+}
+
+
+
+body {
+
+background-color: var(--bg-color);
+
+color: var(--text-color);
+
+display: flex;
+
+min-height: 100vh;
+
+}
+
+
+
+/* Sidebar Styling */
+
+.sidebar {
+
+width: 250px;
+
+background-color: var(--white-color);
+
+padding: 20px;
+
+box-shadow: 2px 0 5px rgba(0,0,0,0.1);
+
+position: fixed;
+
+height: 100%;
+
+display: flex;
+
+flex-direction: column;
+
+transition: all 0.3s ease;
+
+overflow-y: auto;
+
+}
+
+
+
+.sidebar h2 {
+
+font-size: 24px;
+
+font-weight: 600;
+
+color: var(--primary-color);
+
+text-align: center;
+
+margin-bottom: 30px;
+
+}
+
+
+
+.sidebar-menu {
+
+list-style: none;
+
+flex-grow: 1;
+
+}
+
+
+
+.sidebar-menu li {
+
+margin-bottom: 10px;
+
+}
+
+
+
+.sidebar-menu a {
+
+display: flex;
+
+align-items: center;
+
+text-decoration: none;
+
+color: var(--light-text);
+
+padding: 12px 15px;
+
+border-radius: 8px;
+
+transition: all 0.3s ease;
+
+}
+
+
+
+.sidebar-menu a i {
+
+margin-right: 15px;
+
+width: 20px;
+
+text-align: center;
+
+color: var(--primary-color);
+
+}
+
+
+
+.sidebar-menu a:hover,
+
+.sidebar-menu a.active {
+
+background-color: #f0f2f5;
+
+color: var(--primary-color);
+
+transform: translateX(5px);
+
+}
+
+
+
+/* Main Content */
+
+.main-content {
+
+margin-left: 250px;
+
+padding: 25px;
+
+flex-grow: 1;
+
+transition: all 0.3s ease;
+
+}
+
+
+
+/* Header */
+
+.header {
+
+background-color: var(--white-color);
+
+padding: 15px 25px;
+
+box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+
+margin-bottom: 25px;
+
+border-radius: 8px;
+
+}
+
+
+
+.header h1 {
+
+font-size: 28px;
+
+font-weight: 600;
+
+color: var(--text-color);
+
+}
+
+
+
+/* Card styles */
+
+.cards-container {
+
+display: grid;
+
+grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+
+gap: 20px;
+
+margin-bottom: 30px;
+
+}
+
+
+
+.card {
+
+background-color: var(--white-color);
+
+padding: 25px;
+
+border-radius: 8px;
+
+box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+
+display: flex;
+
+flex-direction: column;
+
+justify-content: space-between;
+
+transition: transform 0.3s ease;
+
+}
+
+
+
+.card:hover {
+
+transform: translateY(-5px);
+
+}
+
+
+
+.card-header {
+
+display: flex;
+
+align-items: center;
+
+justify-content: space-between;
+
+margin-bottom: 15px;
+
+}
+
+
+
+.card-header i {
+
+font-size: 24px;
+
+color: var(--primary-color);
+
+}
+
+
+
+.card-title {
+
+font-size: 16px;
+
+font-weight: 500;
+
+color: var(--light-text);
+
+}
+
+
+
+.card-value {
+
+font-size: 36px;
+
+font-weight: 700;
+
+color: var(--text-color);
+
+}
+
+
+
+.cards-container .card:nth-child(1) .card-header i { color: #28a745; }
+
+.cards-container .card:nth-child(2) .card-header i { color: #dc3545; }
+
+.cards-container .card:nth-child(3) .card-header i { color: #ffc107; }
+
+.cards-container .card:nth-child(4) .card-header i { color: #17a2b8; }
+
+
+/* Table styles */
+
+.panel-section {
+
+background-color: var(--white-color);
+
+padding: 25px;
+
+border-radius: 8px;
+
+box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+
+margin-bottom: 25px;
+
+}
+
+
+
+.panel-section h2 {
+
+font-size: 22px;
+
+margin-bottom: 20px;
+
+color: var(--text-color);
+
+}
+
+
+.table-container {
+
+overflow-x: auto;
+
+}
+
+
+
+table {
+
+width: 100%;
+
+border-collapse: collapse;
+
+}
+
+
+
+th, td {
+
+text-align: left;
+
+padding: 12px 15px;
+
+border-bottom: 1px solid var(--border-color);
+
+font-size: 14px;
+
+}
+
+
+
+thead tr {
+
+background-color: var(--primary-color);
+
+color: var(--white-color);
+
+}
+
+
+
+tbody tr:nth-child(even) {
+
+background-color: #f8f9fa;
+
+}
+
+
+
+tbody tr:hover {
+
+background-color: #e9ecef;
+
+}
+
+
+
+.status-indicator {
+
+padding: 5px 10px;
+
+border-radius: 20px;
+
+color: var(--white-color);
+
+font-weight: 500;
+
+font-size: 12px;
+
+display: inline-block;
+
+}
+
+
+
+.status-indicator.pending { background-color: #ffc107; }
+
+.status-indicator.in-review { background-color: #007bff; }
+
+.status-indicator.completed { background-color: #28a745; }
+
+.status-indicator.cancelled { background-color: #dc3545; }
+
+
+
+.btn {
+
+background-color: var(--primary-color);
+
+color: var(--white-color);
+
+border: none;
+
+padding: 8px 12px;
+
+border-radius: 5px;
+
+cursor: pointer;
+
+transition: background-color 0.3s ease;
+
+white-space: nowrap;
+
+}
+
+
+
+.btn:hover {
+
+background-color: var(--secondary-color);
+
+}
+
+
+
+.btn.decline {
+
+background-color: #dc3545;
+
+}
+
+
+
+.btn.decline:hover {
+
+background-color: #c82333;
+
+}
+
+
+.btn.add-btn {
+
+float: right;
+
+margin-bottom: 15px;
+
+}
+
+
+
+/* Form styles for Service Management */
+
+.service-form-container {
+
+display: flex;
+
+gap: 20px;
+
+flex-wrap: wrap;
+
+}
+
+.form-group {
+
+margin-bottom: 15px;
+
+min-width: 250px;
+
+flex: 1;
+
+}
+
+.form-group label {
+
+display: block;
+
+margin-bottom: 5px;
+
+font-weight: 500;
+
+}
+
+.form-group input, .form-group textarea, .form-group select {
+
+width: 100%;
+
+padding: 10px;
+
+border: 1px solid var(--border-color);
+
+border-radius: 5px;
+
+font-size: 14px;
+
+}
+
+
+
+.form-actions {
+
+display: flex;
+
+gap: 10px;
+
+margin-top: 20px;
+
+}
+
+
+
+/* Responsive design */
+
+@media (max-width: 768px) {
+
+.sidebar {
+
+width: 70px;
+
+}
+
+
+
+.sidebar h2, .sidebar-menu span {
+
+display: none;
+
+}
+
+
+
+.main-content {
+
+margin-left: 70px;
+
+}
+
+
+
+.sidebar-menu a {
+
+justify-content: center;
+
+padding: 15px 0;
+
+}
+
+
+
+.sidebar-menu a i {
+
+margin: 0;
+
+}
+
+
+.service-form-container {
+
+flex-direction: column;
+
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="sidebar">
+
+<h2>Admin Panel</h2>
+
+<ul class="sidebar-menu">
+
+<li>
+
+<a href="{% url 'admin_dashboard' %}" id="adminDashboardLink" class="active">
+
+<i class="fas fa-home"></i>
+
+<span>Dashboard</span>
+
+</a>
+
+</li>
+
+<li>
+
+<a href="{% url 'manage_services' %}" id="adminServicesLink">
+
+<i class="fas fa-tools"></i>
+
+<span>Services</span>
+
+</a>
+
+</li>
+
+<li>
+
+<a href="{% url 'manage_orders' %}" id="adminOrdersLink">
+
+<i class="fas fa-list-alt"></i>
+
+<span>Orders</span>
+
+</a>
+
+</li>
+
+<li>
+
+<a href="{% url 'manage_users' %}" id="adminUsersLink">
+
+<i class="fas fa-users"></i>
+
+<span>Users</span>
+
+</a>
+
+</li>
+
+<li>
+
+<a href="{% url 'manage_deposits' %}" id="adminDepositsLink">
+
+<i class="fas fa-money-check-alt"></i>
+
+<span>Deposits</span>
+
+</a>
+
+</li>
+
+</ul>
+
+</div>
+
+
+<div class="main-content">
+
+<div id="adminDashboardPage">
+
+<div class="header">
+
+<h1>Admin Dashboard</h1>
+
+</div>
+
+<div class="cards-container">
+
+<div class="card">
+
+<div class="card-header">
+
+<div class="card-title">Total Users</div>
+
+<i class="fas fa-users"></i>
+
+</div>
+
+<div class="card-value" id="totalUsers">{{ total_users }}</div>
+
+</div>
+
+<div class="card">
+
+<div class="card-header">
+
+<div class="card-title">Total Orders</div>
+
+<i class="fas fa-shopping-cart"></i>
+
+</div>
+
+<div class="card-value" id="totalOrders">{{ total_orders }}</div>
+
+</div>
+
+<div class="card">
+
+<div class="card-header">
+
+<div class="card-title">Pending Deposits</div>
+
+<i class="fas fa-hourglass-half"></i>
+
+</div>
+
+<div class="card-value" id="pendingDepositsCount">{{ pending_deposits }}</div>
+
+</div>
+
+<div class="card">
+
+<div class="card-header">
+
+<div class="card-title">Total Balance</div>
+
+<i class="fas fa-wallet"></i>
+
+</div>
+
+<div class="card-value" id="totalBalance">${{ total_balance }}</div>
+
+</div>
+
+</div>
+
+<div class="panel-section">
+
+<h2>Recent Orders</h2>
+
+<div class="table-container">
+
+<table id="recentOrdersTable">
+
+<thead>
+
+<tr>
+
+<th>Order ID</th>
+
+<th>Service</th>
+
+<th>User</th>
+
+<th>Status</th>
+
+<th>Date</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+</tbody>
+{% for order in recent_orders %}
+                    <tr>
+                        <td>{{ order.id }}</td>
+                        <td>{{ order.service.name }}</td>
+                        <td>{{ order.user.username }}</td>
+                        <td>{{ order.status }}</td>
+                        <td>{{ order.date }}</td>
+                    </tr>
+                {% endfor %}
+</table>
+
+</div>
+
+</div>
+
+</div>
+
+
+
+<div id="adminServicesPage" style="display: none;">
+
+<div class="header">
+
+<h1>Manage Services</h1>
+
+</div>
+
+<div class="panel-section">
+
+<h2>Service List</h2>
+
+<div class="table-container">
+
+<table id="servicesTable">
+
+<thead>
+
+<tr>
+
+<th>Service Name</th>
+
+<th>Type</th>
+
+<th>Price</th>
+
+<th>Actions</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+     {% for service in services %}
+            <tr>
+                <td>{{ service.name }}</td>
+                <td>{{ service.get_service_type_display }}</td>
+                <td>${{ service.price }}</td>
+                <td>
+                    <!-- Edit and Delete Links for each service -->
+                    <a href="{% url 'edit_service' service.id %}">Edit</a> | 
+                    <a href="{% url 'delete_service' service.id %}">Delete</a>
+                </td>
+            </tr>
+            {% endfor %}
+</tbody>
+
+</table>
+
+</div>
+
+</div>
+
+<div class="panel-section">
+
+<h2>Add New Service</h2>
+
+<form id="serviceForm" method="POST">
+    {% csrf_token %}
+<div class="service-form-container">
+
+<div class="form-group">
+
+<label for="serviceType">Service Type</label>
+
+<select id="serviceType" required>
+
+<option value="">Select Type</option>
+
+<option value="icloud">ICLOUD Service</option>
+
+<option value="icloudLostMode">ICLOUD Lost Mode</option>
+
+<option value="software">Software Service</option>
+
+<option value="frp">FRP Service</option>
+
+</select>
+
+</div>
+
+<div class="form-group">
+
+<label for="serviceName">Service Name</label>
+
+<input type="text" id="serviceName" name="service_name" required>
+
+</div>
+
+<div class="form-group">
+
+<label for="servicePrice">Price ($)</label>
+
+<input type="number" name="service_price" id="servicePrice" step="0.01">
+
+</div>
+
+<div class="form-group" id="serviceDescriptionGroup" style="display: none;">
+
+<label for="serviceDescription">Description</label>
+
+<textarea id="serviceDescription"></textarea>
+
+</div>
+
+</div>
+
+<div class="form-actions">
+
+<button type="submit" class="btn">Add Service</button>
+
+</div>
+
+</form>
+
+</div>
+
+</div>
+
+
+
+<div id="adminOrdersPage" style="display: none;">
+
+<div class="header">
+
+<h1>Manage Orders</h1>
+
+</div>
+
+<div class="panel-section">
+
+<h2>Order Details</h2>
+
+<div class="table-container">
+
+<table id="allOrdersTable">
+
+<thead>
+
+<tr>
+
+<th>Order ID</th>
+
+<th>Service</th>
+
+<th>User</th>
+
+<th>Status</th>
+
+<th>IMEI/Serial</th>
+
+<th>Date</th>
+
+<th>Actions</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+    {% for order in orders %}
+            <tr>
+                <td>{{ order.id }}</td>
+                <td>{{ order.service.name }}</td>
+                <td>{{ order.user.username }}</td>
+                <td>{{ order.status }}</td>
+                <td>{{ order.imei }}</td>
+                <td>{{ order.date }}</td>
+                <td>
+                    <form method="POST" action="{% url 'update_order_status' order.id %}">
+                        {% csrf_token %}
+                        <select name="new_status">
+                            <option value="Pending" {% if order.status == 'Pending' %}selected{% endif %}>Pending</option>
+                            <option value="In Review" {% if order.status == 'In Review' %}selected{% endif %}>In Review</option>
+                            <option value="Completed" {% if order.status == 'Completed' %}selected{% endif %}>Completed</option>
+                            <option value="Cancelled" {% if order.status == 'Cancelled' %}selected{% endif %}>Cancelled</option>
+                        </select>
+                        <button type="submit">Update</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+
+</tbody>
+
+</table>
+
+</div>
+
+</div>
+
+</div>
+
+
+
+<div id="adminUsersPage" style="display: none;">
+
+<div class="header">
+
+<h1>Manage Users</h1>
+
+</div>
+
+<div class="panel-section">
+
+<h2>User List</h2>
+
+<div class="table-container">
+
+<table id="usersTable">
+
+<thead>
+
+<tr>
+
+<th>User ID</th>
+
+<th>Username</th>
+
+<th>Email</th>
+
+<th>Balance</th>
+
+<th>Actions</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+     {% for user in users %}
+            <tr>
+                <td>{{ user.id }}</td>
+                <td>{{ user.username }}</td>
+                <td>{{ user.email }}</td>
+                <td>${{ user.profile.balance }}</td>
+                <td>
+                    <form method="POST" action="{% url 'edit_user_balance' user.id %}">
+                        {% csrf_token %}
+                        <input type="number" name="new_balance" value="{{ user.profile.balance }}">
+                        <button type="submit">Edit Balance</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+
+</tbody>
+
+</table>
+
+</div>
+
+</div>
+
+</div>
+
+
+
+<div id="adminDepositsPage" style="display: none;">
+
+<div class="header">
+
+<h1>Manage Deposit Requests</h1>
+
+</div>
+
+<div class="panel-section">
+
+<h2>Pending Requests</h2>
+
+<div class="table-container">
+
+<table id="depositRequestsTable">
+
+<thead>
+
+<tr>
+
+<th>Request ID</th>
+
+<th>User ID</th>
+
+<th>Amount ($)</th>
+
+<th>From Account</th>
+
+<th>Date</th>
+
+<th>Actions</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+    {% for request in deposits %}
+            <tr>
+                <td>{{ request.id }}</td>
+                <td>{{ request.user.username }}</td>
+                <td>${{ request.amount }}</td>
+                <td>{{ request.from_account }}</td>
+                <td>{{ request.date }}</td>
+                <td>
+                    <div class="">
+                        <form method="POST" action="{% url 'approve_deposit' request.id %}">
+                        {% csrf_token %}
+                        <button type="submit">Approve</button>
+                    </form>
+                    <form method="POST" action="{% url 'decline_deposit' request.id %}">
+                        {% csrf_token %}
+                        <button type="submit">Decline</button>
+                    </form>
+                    </div>
+                </td>
+            </tr>
+            {% endfor %}
+
+</tbody>
+
+</table>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+
+
+<script>
+
+document.addEventListener('DOMContentLoaded', () => {
+
+
+
+// --- SIMULATED BACKEND (API & DATABASE) ---
+
+// This is where all the data is stored and managed.
+
+// In a real application, this would be a server-side API.
+
+const backend = {
+
+// Initial data
+
+users: [
+
+{ id: 1, name: "User One", email: "user1@example.com", balance: 1500.00 },
+
+{ id: 2, name: "User Two", email: "user2@example.com", balance: 50.00 },
+
+],
+
+services: {
+
+icloud: {
+
+countries: ["South Africa", "India", "USA", "UK"],
+
+models: { "iPhone X": 50, "iPhone 11": 60, "iPhone 12": 70 },
+
+nextModelId: 4
+
+},
+
+icloudLostMode: {
+
+countries: ["USA", "UK"],
+
+models: { "iPhone 13": 120, "iPhone 14": 150 },
+
+nextModelId: 3
+
+},
+
+software: [
+
+{ id: 1, name: "Chimera Tool License", description: "Android, Samsung, Huawei, etc. unlock solution", price: 15.00 },
+
+{ id: 2, name: "Hydra Tool", description: "Multi-brand mobile unlocking and repair tool", price: 20.00 },
+
+],mm
+
+frp: [
+
+{ id: 1, name: "FRP Middle East Europe", price: 25.00 },
+
+{ id: 2, name: "FRP Europe", price: 35.00 },
+
+]
+
+},
+
+orders: [
+
+{ id: 1, service: { type: 'icloud', name: 'ICLOUD Service', price: 50.00 }, userId: 1, imei: "123456789012345", status: "Completed", date: "2024-05-15" },
+
+{ id: 2, service: { type: 'frp', name: 'FRP Middle East Europe', price: 25.00 }, userId: 1, imei: "N/A", status: "Pending", date: "2024-05-20" },
+
+{ id: 3, service: { type: 'software', name: 'Hydra Tool', price: 20.00 }, userId: 2, imei: "N/A", status: "In Review", date: "2024-05-22" },
+
+],
+
+depositRequests: [
+
+{ id: 1, userId: 1, amount: 200.00, fromId: "+88017xxxxxxxxx", status: "Pending", date: "2024-05-28" },
+
+],
+
+nextUserId: 3,
+
+nextOrderId: 4,
+
+nextDepositId: 2,
+
+};
+
+
+
+// Global access to the simulated backend
+
+window.backend = backend;
+
+
+// --- UI Elements & Control Functions ---
+
+const adminDashboardPage = document.getElementById('adminDashboardPage');
+
+const adminServicesPage = document.getElementById('adminServicesPage');
+
+const adminOrdersPage = document.getElementById('adminOrdersPage');
+
+const adminUsersPage = document.getElementById('adminUsersPage');
+
+const adminDepositsPage = document.getElementById('adminDepositsPage');
+
+
+
+const allPages = [adminDashboardPage, adminServicesPage, adminOrdersPage, adminUsersPage, adminDepositsPage];
+
+const navLinks = document.querySelectorAll('.sidebar-menu a');
+
+
+
+function showPage(pageId) {
+
+allPages.forEach(page => page.style.display = 'none');
+
+document.getElementById(pageId).style.display = 'block';
+
+
+
+navLinks.forEach(link => link.classList.remove('active'));
+
+document.getElementById(pageId.replace('Page', 'Link')).classList.add('active');
+
+}
+
+
+
+function updateDashboardMetrics() {
+
+const totalUsers = backend.users.length;
+
+const totalOrders = backend.orders.length;
+
+const pendingDepositsCount = backend.depositRequests.filter(req => req.status === 'Pending').length;
+
+const totalBalance = backend.users.reduce((sum, user) => sum + user.balance, 0);
+
+
+
+document.getElementById('totalUsers').textContent = totalUsers;
+
+document.getElementById('totalOrders').textContent = totalOrders;
+
+document.getElementById('pendingDepositsCount').textContent = pendingDepositsCount;
+
+document.getElementById('totalBalance').textContent = `$${totalBalance.toFixed(2)}`;
+
+
+
+// Populate Recent Orders Table
+
+const recentOrdersTableBody = document.querySelector('#recentOrdersTable tbody');
+
+recentOrdersTableBody.innerHTML = '';
+
+const recentOrders = backend.orders.slice(-5).reverse();
+
+recentOrders.forEach(order => {
+
+const user = backend.users.find(u => u.id === order.userId);
+
+const row = `
+
+<tr>
+
+<td>${order.id}</td>
+
+<td>${order.service.name}</td>
+
+<td>${user.name}</td>
+
+<td><span class="status-indicator ${order.status.toLowerCase().replace(' ', '-')}">${order.status}</span></td>
+
+<td>${order.date}</td>
+
+</tr>
+
+`;
+
+recentOrdersTableBody.insertAdjacentHTML('beforeend', row);
+
+});
+
+}
+
+
+
+function populateServicesTable() {
+
+const servicesTableBody = document.querySelector('#servicesTable tbody');
+
+servicesTableBody.innerHTML = '';
+
+
+const allServices = [];
+
+for (const serviceType in backend.services) {
+
+if (Array.isArray(backend.services[serviceType])) {
+
+backend.services[serviceType].forEach(service => {
+
+allServices.push({ ...service, type: serviceType });
+
+});
+
+} else if (backend.services[serviceType].models) {
+
+for (const modelName in backend.services[serviceType].models) {
+
+allServices.push({
+
+id: `${serviceType}-${modelName}`,
+
+name: `${serviceType.toUpperCase()} - ${modelName}`,
+
+type: serviceType,
+
+price: backend.services[serviceType].models[modelName]
+
+});
+
+}
+
+}
+
+}
+
+
+
+allServices.forEach(service => {
+
+const row = `
+
+<tr>
+
+<td>${service.name}</td>
+
+<td>${service.type.toUpperCase()}</td>
+
+<td>$${service.price.toFixed(2)}</td>
+
+<td>
+
+
+<button class="btn" onclick="editService('${service.id}', '${service.type}')">Edit</button>
+
+<button class="btn decline" onclick="deleteService('${service.id}', '${service.type}')">Delete</button>
+
+</td>
+
+</tr>
+
+`;
+
+servicesTableBody.insertAdjacentHTML('beforeend', row);
+
+});
+
+}
+
+
+window.editService = (id, type) => {
+
+let service = null;
+
+if (type === 'icloud' || type === 'icloudLostMode') {
+
+const modelName = id.split('-')[1];
+
+service = {
+
+name: modelName,
+
+price: backend.services[type].models[modelName],
+
+type: type
+
+};
+
+} else {
+
+service = backend.services[type].find(s => s.id === parseInt(id));
+
+}
+
+
+
+if (service) {
+
+document.getElementById('serviceType').value = service.type;
+
+document.getElementById('serviceName').value = service.name;
+
+document.getElementById('servicePrice').value = service.price;
+
+document.getElementById('serviceForm').dataset.editingId = id;
+
+document.getElementById('serviceForm').dataset.editingType = type;
+
+alert(`Now editing service: ${service.name}`);
+
+}
+
+};
+
+
+
+window.deleteService = (id, type) => {
+
+if (confirm("Are you sure you want to delete this service?")) {
+
+if (type === 'icloud' || type === 'icloudLostMode') {
+
+const modelName = id.split('-')[1];
+
+delete backend.services[type].models[modelName];
+
+} else {
+
+backend.services[type] = backend.services[type].filter(s => s.id !== parseInt(id));
+
+}
+
+populateServicesTable();
+
+alert("Service deleted successfully!");
+
+}
+
+};
+
+
+document.getElementById('serviceForm').addEventListener('submit', (e) => {
+
+e.preventDefault();
+
+const serviceType = document.getElementById('serviceType').value;
+
+const serviceName = document.getElementById('serviceName').value;
+
+const servicePrice = parseFloat(document.getElementById('servicePrice').value);
+
+const editingId = document.getElementById('serviceForm').dataset.editingId;
+
+const editingType = document.getElementById('serviceForm').dataset.editingType;
+
+
+
+if (editingId && editingType) {
+
+if (editingType === 'icloud' || editingType === 'icloudLostMode') {
+
+const modelName = editingId.split('-')[1];
+
+backend.services[editingType].models[serviceName] = servicePrice;
+
+if (modelName !== serviceName) {
+
+delete backend.services[editingType].models[modelName];
+
+}
+
+} else {
+
+const service = backend.services[editingType].find(s => s.id === parseInt(editingId));
+
+if (service) {
+
+service.name = serviceName;
+
+service.price = servicePrice;
+
+}
+
+}
+
+alert("Service updated successfully!");
+
+} else {
+
+if (serviceType === 'icloud' || serviceType === 'icloudLostMode') {
+
+if (!backend.services[serviceType].models) {
+
+backend.services[serviceType].models = {};
+
+}
+
+backend.services[serviceType].models[serviceName] = servicePrice;
+
+} else {
+
+const newId = backend.services[serviceType].length > 0 ? Math.max(...backend.services[serviceType].map(s => s.id)) + 1 : 1;
+
+backend.services[serviceType].push({ id: newId, name: serviceName, price: servicePrice });
+
+}
+
+alert("Service added successfully!");
+
+}
+
+document.getElementById('serviceForm').reset();
+
+delete document.getElementById('serviceForm').dataset.editingId;
+
+delete document.getElementById('serviceForm').dataset.editingType;
+
+populateServicesTable();
+
+});
+
+
+
+
+
+function populateOrdersTable() {
+
+const allOrdersTableBody = document.querySelector('#allOrdersTable tbody');
+
+allOrdersTableBody.innerHTML = '';
+
+backend.orders.forEach(order => {
+
+const user = backend.users.find(u => u.id === order.userId);
+
+const row = `
+
+<tr>
+
+<td>${order.id}</td>
+
+<td>${order.service.name}</td>
+
+<td>${user.name}</td>
+
+<td><span class="status-indicator ${order.status.toLowerCase().replace(' ', '-')}">${order.status}</span></td>
+
+<td>${order.imei}</td>
+
+<td>${order.date}</td>
+
+<td>
+
+<select onchange="updateOrderStatus(${order.id}, this.value)">
+
+<option value="Pending" ${order.status === 'Pending' ? 'selected' : ''}>Pending</option>
+
+<option value="In Review" ${order.status === 'In Review' ? 'selected' : ''}>In Review</option>
+
+<option value="Completed" ${order.status === 'Completed' ? 'selected' : ''}>Completed</option>
+
+<option value="Cancelled" ${order.status === 'Cancelled' ? 'selected' : ''}>Cancelled</option>
+
+</select>
+
+</td>
+
+</tr>
+
+`;
+
+allOrdersTableBody.insertAdjacentHTML('beforeend', row);
+
+});
+
+}
+
+
+
+window.updateOrderStatus = (orderId, newStatus) => {
+
+const order = backend.orders.find(o => o.id === orderId);
+
+if (order) {
+
+order.status = newStatus;
+
+populateOrdersTable();
+
+updateDashboardMetrics();
+
+alert(`Order ${orderId} status updated to ${newStatus}`);
+
+}
+
+};
+
+
+
+
+
+function populateUsersTable() {
+
+const usersTableBody = document.querySelector('#usersTable tbody');
+
+usersTableBody.innerHTML = '';
+
+backend.users.forEach(user => {
+
+const row = `
+
+<tr>
+
+<td>${user.id}</td>
+
+<td>${user.name}</td>
+
+<td>${user.email}</td>
+
+<td>$${user.balance.toFixed(2)}</td>
+
+<td>
+
+<button class="btn" onclick="editUserBalance(${user.id})">Edit Balance</button>
+
+</td>
+
+</tr>
+
+`;
+
+usersTableBody.insertAdjacentHTML('beforeend', row);
+
+});
+
+}
+
+
+
+window.editUserBalance = (userId) => {
+
+const user = backend.users.find(u => u.id === userId);
+
+if (user) {
+
+const newBalance = prompt(`Enter new balance for ${user.name}:`, user.balance);
+
+if (newBalance !== null && !isNaN(newBalance) && newBalance.trim() !== '') {
+
+user.balance = parseFloat(newBalance);
+
+populateUsersTable();
+
+updateDashboardMetrics();
+
+alert(`User ${user.name}'s balance updated to $${user.balance.toFixed(2)}`);
+
+}
+
+}
+
+};
+
+
+
+
+
+function populateDepositRequestsTable() {
+
+const depositRequestsTableBody = document.querySelector('#depositRequestsTable tbody');
+
+depositRequestsTableBody.innerHTML = '';
+
+backend.depositRequests.filter(req => req.status === 'Pending').forEach(req => {
+
+const row = `
+
+<tr>
+
+<td>${req.id}</td>
+
+<td>${req.userId}</td>
+
+<td>$${req.amount.toFixed(2)}</td>
+
+<td>${req.fromId}</td>
+
+<td>${req.date}</td>
+
+<td>
+
+<button class="btn" onclick="approveDeposit(${req.id})">Approve</button>
+
+<button class="btn decline" onclick="declineDeposit(${req.id})">Decline</button>
+
+</td>
+
+</tr>
+
+`;
+
+depositRequestsTableBody.insertAdjacentHTML('beforeend', row);
+
+});
+
+}
+
+
+
+window.approveDeposit = (requestId) => {
+
+const request = backend.depositRequests.find(req => req.id === requestId);
+
+if (request) {
+
+const user = backend.users.find(u => u.id === request.userId);
+
+if (user) {
+
+user.balance += request.amount;
+
+request.status = 'Approved';
+
+backend.depositRequests = backend.depositRequests.filter(req => req.id !== requestId);
+
+populateDepositRequestsTable();
+
+updateDashboardMetrics();
+
+alert(`Deposit of $${request.amount.toFixed(2)} for User ID ${user.id} approved!`);
+
+}
+
+}
+
+};
+
+
+
+window.declineDeposit = (requestId) => {
+
+if (confirm("Are you sure you want to decline this deposit request?")) {
+
+backend.depositRequests = backend.depositRequests.filter(req => req.id !== requestId);
+
+populateDepositRequestsTable();
+
+updateDashboardMetrics();
+
+alert(`Deposit request ${requestId} declined.`);
+
+}
+
+};
+
+
+
+// --- Event Listeners for Navigation ---
+
+document.getElementById('adminDashboardLink').addEventListener('click', (e) => {
+
+e.preventDefault();
+
+showPage('adminDashboardPage');
+
+updateDashboardMetrics();
+
+});
+
+
+
+document.getElementById('adminServicesLink').addEventListener('click', (e) => {
+
+e.preventDefault();
+
+showPage('adminServicesPage');
+
+populateServicesTable();
+
+});
+
+
+
+document.getElementById('adminOrdersLink').addEventListener('click', (e) => {
+
+e.preventDefault();
+
+showPage('adminOrdersPage');
+
+populateOrdersTable();
+
+});
+
+
+
+document.getElementById('adminUsersLink').addEventListener('click', (e) => {
+
+e.preventDefault();
+
+showPage('adminUsersPage');
+
+populateUsersTable();
+
+});
+
+
+
+document.getElementById('adminDepositsLink').addEventListener('click', (e) => {
+
+e.preventDefault();
+
+showPage('adminDepositsPage');
+
+populateDepositRequestsTable();
+
+});
+
+
+// Initial load
+
+showPage('adminDashboardPage');
+
+updateDashboardMetrics();
+
+});
+
+</script>
+
+</body>
+
+</html>

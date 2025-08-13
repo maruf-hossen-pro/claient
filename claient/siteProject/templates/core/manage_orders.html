@@ -1,0 +1,180 @@
+{% extends 'core/base.html' %}
+
+{% block title %}Manage Orders{% endblock %}
+
+{% block content %}
+<style>
+    /* Page Background */
+    body {
+        background: linear-gradient(to right, #f8f9fa, #eef4ff);
+    }
+
+    /* Card Styling */
+    .custom-card {
+        border-radius: 1rem;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+        padding: 1.5rem;
+        background: white;
+        transition: all 0.3s ease-in-out;
+    }
+    .custom-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 12px 28px rgba(0,0,0,0.15);
+    }
+
+    /* Table Styling */
+    table thead th {
+        white-space: nowrap;
+        background-color: #024f9dff !important;
+        color: #fff !important; /* Force white text */
+    }
+    table tbody tr:hover {
+        background-color: rgba(0, 123, 255, 0.05);
+        transition: background 0.2s ease-in-out;
+    }
+</style>
+
+
+<div class="container mt-5">
+    <div class="card custom-card">
+        <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+            <h4 class="mb-0"><i class="fas fa-tasks me-2"></i> Manage Orders</h4>
+            <span class="badge bg-light text-dark">Total: {{ orders|length }}</span>
+        </div>
+        <div class="card-body">
+            {% if orders %}
+                <div class="table-responsive">
+                    <table class="table table-bordered table-hover align-middle text-center">
+                        <thead class="table-dark">
+                            <tr>
+                                <th>Order ID</th>
+                                <th>Service</th>
+                                <th>User</th>
+                                <th>Status</th>
+                                <th>IMEI</th>
+                                <th>Date</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for order in orders %}
+                            <tr>
+                                <td><strong>#{{ order.id }}</strong></td>
+                                <td>{{ order.service.name }}</td>
+                                <td>{{ order.user.username }}</td>
+                                <td>
+                                    <span class="badge 
+                                        {% if order.status == 'Pending' %}bg-warning text-dark
+                                        {% elif order.status == 'In Review' %}bg-info text-dark
+                                        {% elif order.status == 'Completed' %}bg-success
+                                        {% elif order.status == 'Cancelled' %}bg-danger
+                                        {% else %}bg-secondary{% endif %}">
+                                        {{ order.status }}
+                                    </span>
+                                </td>
+                                <td>{{ order.imei }}</td>
+                                <td>{{ order.date|date:"M d, Y" }}</td>
+                                <td>
+                                    <form method="POST" action="{% url 'update_order_status' order.id %}" class="d-flex gap-2 justify-content-center">
+                                        {% csrf_token %}
+                                        <select name="new_status" class="form-select form-select-sm">
+                                            <option value="Pending" {% if order.status == 'Pending' %}selected{% endif %}>Pending</option>
+                                            <option value="In Review" {% if order.status == 'In Review' %}selected{% endif %}>In Review</option>
+                                            <option value="Completed" {% if order.status == 'Completed' %}selected{% endif %}>Completed</option>
+                                            <option value="Cancelled" {% if order.status == 'Cancelled' %}selected{% endif %}>Cancelled</option>
+                                        </select>
+                                        <button type="submit" class="btn btn-sm btn-primary btn-update">
+                                            <i class="fas fa-sync-alt"></i>
+                                        </button>
+                                    </form>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            {% else %}
+                <div class="text-center text-muted py-4">
+                    <i class="fas fa-box-open fa-2x text-info"></i>
+                    <p class="mt-2">No orders found.</p>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+
+
+
+
+
+{% comment %} {% extends 'core/base.html' %}
+
+{% block title %}Manage Orders{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="card">
+        <div class="card-header bg-primary text-white">
+            <h4>Manage Orders</h4>
+        </div>
+        <div class="card-body">
+            {% if orders %}
+                <div class="table-responsive">
+                    <table class="table table-bordered table-striped align-middle">
+                        <thead class="table-dark">
+                            <tr>
+                                <th>Order ID</th>
+                                <th>Service</th>
+                                <th>User</th>
+                                <th>Status</th>
+                                <th>IMEI</th>
+                                <th>Date</th>
+                                <th class="text-center">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for order in orders %}
+                            <tr>
+                                <td>{{ order.id }}</td>
+                                <td>{{ order.service.name }}</td>
+                                <td>{{ order.user.username }}</td>
+                                <td>
+                                    <span class="badge 
+                                        {% if order.status == 'Pending' %}bg-warning
+                                        {% elif order.status == 'In Review' %}bg-info
+                                        {% elif order.status == 'Completed' %}bg-success
+                                        {% elif order.status == 'Cancelled' %}bg-danger
+                                        {% else %}bg-secondary{% endif %}">
+                                        {{ order.status }}
+                                    </span>
+                                </td>
+                                <td>{{ order.imei }}</td>
+                                <td>{{ order.date }}</td>
+                                <td>
+                                    <form method="POST" action="{% url 'update_order_status' order.id %}" class="d-flex gap-2">
+                                        {% csrf_token %}
+                                        <select name="new_status" class="form-select form-select-sm">
+                                            <option value="Pending" {% if order.status == 'Pending' %}selected{% endif %}>Pending</option>
+                                            <option value="In Review" {% if order.status == 'In Review' %}selected{% endif %}>In Review</option>
+                                            <option value="Completed" {% if order.status == 'Completed' %}selected{% endif %}>Completed</option>
+                                            <option value="Cancelled" {% if order.status == 'Cancelled' %}selected{% endif %}>Cancelled</option>
+                                        </select>
+                                        <button type="submit" class="btn btn-sm btn-primary">
+                                            <i class="fas fa-sync-alt"></i> Update
+                                        </button>
+                                    </form>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            {% else %}
+                <p class="text-muted">No orders found.</p>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %} {% endcomment %}

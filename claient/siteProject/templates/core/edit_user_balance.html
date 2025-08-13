@@ -1,0 +1,40 @@
+{% extends 'core/base.html' %}
+{% block title %}Edit Balance - {{ user.username }}{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+  <div class="row justify-content-center">
+    <div class="col-md-6">
+      <div class="card shadow-sm">
+        <div class="card-header bg-primary text-white">
+          <h5 class="mb-0">Edit Balance for <strong>{{ user.username }}</strong></h5>
+        </div>
+        <div class="card-body">
+          <form method="POST" novalidate>
+            {% csrf_token %}
+            
+            <div class="mb-3">
+              <label for="current_balance" class="form-label">Current Balance</label>
+              <input type="text" id="current_balance" class="form-control" value="${{ user.profile.balance }}" readonly>
+            </div>
+
+            <div class="mb-3">
+              <label for="new_balance" class="form-label">New Balance</label>
+              <input type="number" name="balance" id="new_balance" class="form-control" step="0.01" value="{{ user.profile.balance }}" required>
+            </div>
+
+            <div class="d-flex justify-content-between align-items-center">
+              <a href="{% url 'manage_users' %}" class="btn btn-secondary">
+                <i class="fas fa-arrow-left"></i> Back to Users
+              </a>
+              <button type="submit" class="btn btn-success">
+                <i class="fas fa-save"></i> Update Balance
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

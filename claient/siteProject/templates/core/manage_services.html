@@ -1,0 +1,143 @@
+{% extends 'core/base.html' %}
+{% block title %}Manage Services{% endblock %}
+
+{% block content %}
+<style>
+    /* Background Gradient */
+    body {
+        background: linear-gradient(to right, #f8f9fa, #e8f5ff);
+    }
+
+    /* Card Styling */
+    .custom-card {
+        border-radius: 1rem;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+        transition: all 0.3s ease-in-out;
+    }
+    .custom-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 12px 28px rgba(0,0,0,0.15);
+    }
+
+    /* Table Hover */
+    .table-hover tbody tr:hover {
+        background-color: #f0f8ff;
+    }
+
+    /* Button Glow Effect */
+    .btn-glow:hover {
+        box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+
+    /* Search Bar */
+    #searchInput {
+        border-radius: 50px;
+        padding: 0.6rem 1.2rem;
+    }
+</style>
+
+<div class="container mt-5">
+    <!-- Page Header -->
+    <div class="text-center mb-5">
+        <h1 class="fw-bold text-primary">Service Manager 💼</h1>
+        <p class="text-muted">Easily add, manage, and search for services in one place.</p>
+    </div>
+
+    <div class="row g-4">
+        <!-- Add New Service Form -->
+        <div class="col-lg-4 col-md-6">
+            <div class="card custom-card">
+                <div class="card-header bg-success text-white fw-bold">
+                    <i class="fas fa-plus-circle me-1"></i> Add New Service
+                </div>
+                <div class="card-body">
+                    <form method="POST">
+                        {% csrf_token %}
+                        <div class="mb-3">
+                            <label for="service_type" class="form-label fw-semibold">Service Type</label>
+                            <select name="service_type" id="service_type" class="form-select" required>
+                                <option value="icloud">iCloud</option>
+                                <option value="icloudLostMode">iCloud Lost Mode</option>
+                                <option value="software">Software Service</option>
+                                <option value="frp">FRP Service</option>
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="service_name" class="form-label fw-semibold">Service Name</label>
+                            <input type="text" name="service_name" id="service_name" class="form-control" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="service_price" class="form-label fw-semibold">Service Price ($)</label>
+                            <input type="number" step="0.01" name="service_price" id="service_price" class="form-control" required>
+                        </div>
+
+                        <button type="submit" class="btn btn-success w-100 btn-glow">
+                            <i class="fas fa-plus-circle me-1"></i> Add Service
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Services Table -->
+        <div class="col-lg-8">
+            <div class="card custom-card">
+                <div class="card-header bg-primary text-white fw-bold d-flex justify-content-between align-items-center">
+                    <span><i class="fas fa-list-ul me-1"></i> Existing Services</span>
+                    <input type="text" id="searchInput" class="form-control form-control-sm w-50" placeholder="🔍 Search services...">
+                </div>
+                <div class="card-body table-responsive">
+                    {% if services %}
+                        <table class="table table-bordered table-hover align-middle" id="servicesTable">
+                            <thead class="table-dark">
+                                <tr>
+                                    <th>Service Name</th>
+                                    <th>Type</th>
+                                    <th>Price</th>
+                                    <th class="text-center">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for service in services %}
+                                <tr>
+                                    <td>{{ service.name }}</td>
+                                    <td><span class="badge bg-info">{{ service.get_service_type_display }}</span></td>
+                                    <td><strong>${{ service.price }}</strong></td>
+                                    <td class="text-center">
+                                        <a href="{% url 'edit_service' service.id %}" class="btn btn-sm btn-warning btn-glow">
+                                            <i class="fas fa-edit"></i>
+                                        </a>
+                                        <a href="{% url 'delete_service' service.id %}" class="btn btn-sm btn-danger btn-glow ms-1">
+                                            <i class="fas fa-trash-alt"></i>
+                                        </a>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    {% else %}
+                        <div class="text-center text-muted py-4">
+                            <i class="fas fa-box-open fa-2x text-info"></i>
+                            <p class="mt-2">No services available. Add one from the form on the left.</p>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Live Search Script -->
+<script>
+    document.getElementById('searchInput').addEventListener('keyup', function() {
+        let filter = this.value.toLowerCase();
+        let rows = document.querySelectorAll('#servicesTable tbody tr');
+        rows.forEach(row => {
+            let text = row.innerText.toLowerCase();
+            row.style.display = text.includes(filter) ? '' : 'none';
+        });
+    });
+</script>
+{% endblock %}

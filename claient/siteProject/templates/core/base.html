@@ -1,0 +1,338 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{% block title %}Admin Dashboard{% endblock %}</title>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"/>
+
+  <!-- Font Awesome -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet"/>
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="{% static 'css/style.css' %}" />
+
+  <style>
+    /* Reset & Basics */
+    body, html {height:100%; margin:0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f8f9fa; color:#333;}
+
+    /* Sidebar */
+    .sidebar {position:fixed; top:0; left:0; height:100vh; width:240px; background:#212529; color:#fff; display:flex; flex-direction:column; padding:1.5rem 1rem; box-shadow:3px 0 8px rgba(0,0,0,0.15); z-index:1000; transition: width 0.3s;}
+    .sidebar h2 {font-weight:700; font-size:1.75rem; margin-bottom:2rem; letter-spacing:1.1px; text-align:center; color:#0d6efd; user-select:none;}
+    .sidebar-menu {list-style:none; padding-left:0; flex-grow:1;}
+    .sidebar-menu li {margin-bottom:1.1rem;}
+    .sidebar-menu li a {color:#adb5bd; text-decoration:none; display:flex; align-items:center; font-size:1.1rem; padding:0.6rem 1rem; border-radius:6px; transition:0.2s;}
+    .sidebar-menu li a i {margin-right:12px; font-size:1.3rem; width:24px; text-align:center;}
+    .sidebar-menu li a:hover, .sidebar-menu li a.active {background-color:#0d6efd; color:white; font-weight:600;}
+
+    /* Top Navbar */
+    .top-navbar {position:fixed; top:0; left:240px; right:0; height:60px; background:white; border-bottom:1px solid #dee2e6; display:flex; justify-content:flex-end; align-items:center; padding:0 1.5rem; box-shadow:0 2px 6px rgba(0,0,0,0.05); z-index:999;}
+    .admin-profile {display:flex; align-items:center; cursor:pointer; user-select:none;}
+    .admin-profile i {font-size:1.8rem; color:#0d6efd; margin-right:0.6rem;}
+    .admin-profile span {font-weight:600; color:#212529; font-size:1.05rem;}
+
+    /* Main Content */
+    .main-content {margin-left:240px; padding:80px 30px 30px 30px; min-height:100vh; background:#fff; box-sizing:border-box; transition:margin-left 0.3s;}
+
+    /* Responsive */
+    @media (max-width:768px) {
+      .sidebar {width:70px; padding:1rem 0.5rem;}
+      .sidebar h2 {font-size:1.2rem; margin-bottom:1.2rem; text-indent:-9999px;}
+      .sidebar-menu li a {justify-content:center; font-size:0; padding:0.6rem 0;}
+      .sidebar-menu li a i {margin:0; font-size:1.5rem;}
+      .sidebar-menu li a:hover, .sidebar-menu li a.active {font-size:1.1rem; padding:0.6rem 1rem;}
+      .top-navbar {left:70px; padding:0 1rem;}
+      .admin-profile span {display:none;}
+      .main-content {margin-left:70px; padding:80px 15px 15px 15px;}
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sidebar -->
+  <nav class="sidebar" aria-label="Admin Sidebar Navigation">
+      <h2>Admin Panel</h2>
+      <ul class="sidebar-menu">
+          <li>
+            <a href="{% url 'admin_dashboard' %}" class="{% if request.resolver_match.url_name == 'admin_dashboard' %}active{% endif %}">
+              <i class="fas fa-home" aria-hidden="true"></i> Dashboard
+            </a>
+          </li>
+          <li>
+            <a href="{% url 'manage_services' %}" class="{% if request.resolver_match.url_name == 'manage_services' %}active{% endif %}">
+              <i class="fas fa-tools" aria-hidden="true"></i> Services
+            </a>
+          </li>
+          <li>
+            <a href="{% url 'manage_orders' %}" class="{% if request.resolver_match.url_name == 'manage_orders' %}active{% endif %}">
+              <i class="fas fa-list-alt" aria-hidden="true"></i> Orders
+            </a>
+          </li>
+          <li>
+            <a href="{% url 'manage_users' %}" class="{% if request.resolver_match.url_name == 'manage_users' %}active{% endif %}">
+              <i class="fas fa-users" aria-hidden="true"></i> Users
+            </a>
+          </li>
+          <li>
+            <a href="{% url 'manage_deposits' %}" class="{% if request.resolver_match.url_name == 'manage_deposits' %}active{% endif %}">
+              <i class="fas fa-money-check-alt" aria-hidden="true"></i> Deposits
+            </a>
+          </li>
+          <li>
+            <a href="{% url 'contract_list' %}" class="{% if request.resolver_match.url_name == 'contract_list' %}active{% endif %}">
+              <i class="fas fa-file-contract" aria-hidden="true"></i> Contracts
+            </a>
+          </li>
+      </ul>
+  </nav>
+
+  <!-- Top Navbar -->
+  <header class="top-navbar" role="banner">
+    <a href="{% url 'profile' %}" class="btn">
+      <div class="admin-profile" tabindex="0" aria-label="User profile">
+        <i class="fas fa-user-circle" aria-hidden="true"></i>
+        <span>{{ request.user.username }}</span>
+      </div>
+    </a>
+  </header>
+
+  <!-- Main Content -->
+  <main class="main-content" role="main">
+    {% block content %}
+    <!-- Page specific content goes here -->
+    {% endblock %}
+  </main>
+
+  <!-- Optional Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
+
+
+
+
+
+
+{% comment %} {% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{% block title %}Admin Dashboard{% endblock %}</title>
+
+  <!-- Bootstrap CSS -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+  />
+
+  <!-- Font Awesome -->
+  <link
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    rel="stylesheet"
+  />
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="{% static 'css/style.css' %}" />
+
+  <style>
+    /* Reset some basics */
+    body, html {
+      height: 100%;
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f8f9fa;
+      color: #333;
+    }
+
+    /* Sidebar styles */
+    .sidebar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 100vh;
+      width: 240px;
+      background: #212529; /* dark */
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      padding: 1.5rem 1rem;
+      box-shadow: 3px 0 8px rgba(0, 0, 0, 0.15);
+      z-index: 1000;
+      transition: width 0.3s ease;
+    }
+
+    .sidebar h2 {
+      font-weight: 700;
+      font-size: 1.75rem;
+      margin-bottom: 2rem;
+      letter-spacing: 1.1px;
+      user-select: none;
+      text-align: center;
+      color: #0d6efd;
+    }
+
+    .sidebar-menu {
+      list-style: none;
+      padding-left: 0;
+      flex-grow: 1;
+    }
+
+    .sidebar-menu li {
+      margin-bottom: 1.1rem;
+    }
+
+    .sidebar-menu li a {
+      color: #adb5bd;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      font-size: 1.1rem;
+      padding: 0.6rem 1rem;
+      border-radius: 6px;
+      transition: background-color 0.2s, color 0.2s;
+      user-select: none;
+    }
+
+    .sidebar-menu li a i {
+      margin-right: 12px;
+      font-size: 1.3rem;
+      width: 24px;
+      text-align: center;
+    }
+
+    .sidebar-menu li a:hover,
+    .sidebar-menu li a.active {
+      background-color: #0d6efd;
+      color: white;
+      font-weight: 600;
+    }
+
+    /* Top Navbar */
+    .top-navbar {
+      position: fixed;
+      top: 0;
+      left: 240px;
+      right: 0;
+      height: 60px;
+      background: white;
+      border-bottom: 1px solid #dee2e6;
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      padding: 0 1.5rem;
+      box-shadow: 0 2px 6px rgb(0 0 0 / 0.05);
+      z-index: 999;
+    }
+
+    .admin-profile {
+      display: flex;
+      align-items: center;
+      cursor: pointer;
+      position: relative;
+      user-select: none;
+    }
+
+    .admin-profile i {
+      font-size: 1.8rem;
+      color: #0d6efd;
+      margin-right: 0.6rem;
+    }
+
+    .admin-profile span {
+      font-weight: 600;
+      color: #212529;
+      font-size: 1.05rem;
+    }
+
+    /* Main Content */
+    .main-content {
+      margin-left: 240px;
+      padding: 80px 30px 30px 30px;
+      min-height: 100vh;
+      background: #fff;
+      box-sizing: border-box;
+      transition: margin-left 0.3s ease;
+    }
+
+    /* Responsive for smaller screens */
+    @media (max-width: 768px) {
+      .sidebar {
+        width: 70px;
+        padding: 1rem 0.5rem;
+      }
+      .sidebar h2 {
+        font-size: 1.2rem;
+        margin-bottom: 1.2rem;
+        white-space: nowrap;
+        overflow: hidden;
+        text-indent: -9999px;
+      }
+      .sidebar-menu li a {
+        justify-content: center;
+        font-size: 0;
+        padding: 0.6rem 0;
+      }
+      .sidebar-menu li a i {
+        margin: 0;
+        font-size: 1.5rem;
+      }
+      .sidebar-menu li a:hover,
+      .sidebar-menu li a.active {
+        font-size: 1.1rem;
+        padding: 0.6rem 1rem;
+      }
+      .top-navbar {
+        left: 70px;
+        padding: 0 1rem;
+      }
+      .admin-profile span {
+        display: none;
+      }
+      .main-content {
+        margin-left: 70px;
+        padding: 80px 15px 15px 15px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sidebar -->
+  <nav class="sidebar" aria-label="Admin Sidebar Navigation">
+    <h2>Admin Panel</h2>
+    <ul class="sidebar-menu">
+      <li><a href="{% url 'admin_dashboard' %}" class="active"><i class="fas fa-home"></i> Dashboard</a></li>
+      <li><a href="{% url 'manage_services' %}"><i class="fas fa-tools"></i> Services</a></li>
+      <li><a href="{% url 'manage_orders' %}"><i class="fas fa-list-alt"></i> Orders</a></li>
+      <li><a href="{% url 'manage_users' %}"><i class="fas fa-users"></i> Users</a></li>
+      <li><a href="{% url 'manage_deposits' %}"><i class="fas fa-money-check-alt"></i> Deposits</a></li>
+      <li><a href="{% url 'contract_list' %}"><i class="fas fa-money-check-alt"></i> Contract</a></li>
+    </ul>
+  </nav>
+
+  <!-- Top Navbar -->
+  <header class="top-navbar" role="banner"><a href="{% url 'profile' %}" class="btn">
+    <div class="admin-profile" tabindex="0" aria-label="User profile">
+      <i class="fas fa-user-circle" aria-hidden="true"></i>
+      <span>{{ request.user.username }}</span>
+    </div>
+    </a>
+  </header>
+
+  <!-- Main Content -->
+  <main class="main-content" role="main">
+    {% block content %}
+    <!-- Page specific content -->
+    {% endblock %}
+  </main>
+
+  <!-- Optional Bootstrap JS Bundle if needed -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html> {% endcomment %}
